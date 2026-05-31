@@ -1,18 +1,16 @@
 {
-  "name": "tyrano-tatie",
-  "version": "0.1.0",
-  "description": "TyranoScript / TyranoBuilder plugin for normalized standing character sprites.",
-  "type": "module",
+  "name": "tyrano-tatie-workspace",
+  "version": "0.2.0",
   "private": true,
-  "scripts": {
-    "build": "node scripts/build.mjs",
-    "check": "node --check plugin/tatie/main.js && node --check plugin/tatie/tatie.builder.js && node --check scripts/build.mjs"
-  },
-  "keywords": [
-    "tyranoscript",
-    "tyranobuilder",
-    "visual-novel",
-    "standing-sprite"
+  "workspaces": [
+    "packages/tyrano-plugin",
+    "packages/vscode-preview"
   ],
+  "scripts": {
+    "build": "npm run build:plugin && npm run build:preview",
+    "build:plugin": "npm run build --workspace packages/tyrano-plugin",
+    "build:preview": "npm run package --workspace packages/vscode-preview",
+    "test": "npm run check --workspace packages/tyrano-plugin && npm test --workspace packages/vscode-preview"
+  },
   "license": "MIT"
 }
