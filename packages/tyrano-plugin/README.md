@@ -32,10 +32,12 @@ TyranoBuilder からプラグインを有効化するか、シナリオ中で次
 まず、通常通り `[chara_new]` でキャラクターを定義します。その後、TyranoBuilder の「立ち絵表示・切替」コンポーネントから差分を追加するか、`data/others/plugin/tatie/settings.js` を編集して立ち絵差分を登録します。
 
 ```ks
-[tatie name="Alice" appearance="default" variant="normal" position="center" mode="show" time="500" wait="true"]
-[tatie name="Alice" appearance="default" variant="smile" position="center" mode="mod" time="300"]
+[tatie name="Alice" appearance="default" variant="normal" position="center" time="500" wait="true"]
+[tatie name="Alice" appearance="default" variant="smile" position="center" time="300"]
 [chara_hide name="Alice"]
 ```
+
+同じキャラクターが未表示なら新しく表示し、表示中なら現在の立ち絵を差し替えます。
 
 主なパラメータ:
 
@@ -45,7 +47,6 @@ TyranoBuilder からプラグインを有効化するか、シナリオ中で次
 | `appearance` | 服装・時代・状態などの立ち絵セット |
 | `variant` | 表情差分・ポーズ差分のキー |
 | `position` | `left` / `center` / `right` |
-| `mode` | `show` で表示、`mod` で現在表示中の立ち絵を差し替え |
 | `time` | アニメーション時間。ミリ秒 |
 | `wait` | `true` にするとアニメーション完了まで待つ |
 | `reflect` | `true` にすると左右反転 |
