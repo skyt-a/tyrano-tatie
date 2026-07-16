@@ -2784,14 +2784,6 @@ export class plugin_setting {
             val: "true",
         }];
 
-        const modeList = [{
-            name: TB.$.s("表示"),
-            val: "show",
-        }, {
-            name: TB.$.s("変更"),
-            val: "mod",
-        }];
-
         const pageList = [{
             name: "fore",
             val: "fore",
@@ -2802,17 +2794,12 @@ export class plugin_setting {
 
         this.defineBuilderTunerParam(TB, positionList);
 
-        const getModeLabel = function (pm) {
-            return pm && pm.mode === "show" ? TB.$.s("表示") : TB.$.s("変更");
-        };
-
         const getComponentHeader = function (component) {
             const pm = component.data.pm || {};
             const appearance = pm.appearance || defaultAppearance || "";
             const variant = pm.variant || "";
             const variantLabel = appearance && variant ? appearance + ":" + variant : variant || appearance;
             return [
-                getModeLabel(pm),
                 pm.name || "",
                 variantLabel,
                 pm.position || "center",
@@ -2903,16 +2890,9 @@ export class plugin_setting {
                             select_list: positionList,
                             default_val: "center",
                         },
-                        mode: {
-                            type: "Select",
-                            name: TB.$.s("モード"),
-                            help: TB.$.s("表示は既存表示を消さずに出します。変更は同名キャラクターを消してから出します。"),
-                            select_list: modeList,
-                            default_val: "mod",
-                        },
                         time: {
                             type: "Num",
-                            name: TB.$.s("フェードイン時間"),
+                            name: TB.$.s("表示・切替時間"),
                             unit: "ms",
                             default_val: 500,
                             spinner: {
@@ -2927,7 +2907,7 @@ export class plugin_setting {
                         wait: {
                             type: "Select",
                             name: TB.$.s("完了待ち"),
-                            help: TB.$.s("true にするとフェードイン完了後に次のタグへ進みます。"),
+                            help: TB.$.s("true にすると表示・切替の完了後に次のタグへ進みます。"),
                             select_list: boolList,
                             default_val: "false",
                         },
@@ -2961,7 +2941,7 @@ export class plugin_setting {
 
         cmp.tatie = makeComponent(
             "立ち絵表示・切替",
-            "tatie を UI から編集できます。モードで表示と変更を切り替えます。"
+            "tatie を UI から編集できます。未表示なら表示、表示中なら差分切替を自動で判定します。"
         );
 
         return cmp;
