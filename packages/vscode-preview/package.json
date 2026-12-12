@@ -2,7 +2,7 @@
   "name": "tatie-preview",
   "displayName": "Tatie Preview",
   "description": "Preview Tatie standing sprite variants from TyranoScript projects in VS Code.",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "publisher": "skyt-a",
   "engines": {
     "vscode": "^1.85.0"
@@ -117,7 +117,7 @@
   },
   "scripts": {
     "package": "node scripts/package-vsix.mjs",
-    "test": "node test/settingsParser.test.js && node --check src/settingsParser.js && node --check src/extension.js && node --check scripts/package-vsix.mjs"
+    "test": "node test/settingsParser.test.js && node --test test/previewProject.test.js && node --check src/extension.js && node --check scripts/package-vsix.mjs"
   },
   "license": "MIT"
 }

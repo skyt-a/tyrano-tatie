@@ -44,15 +44,19 @@ for (const relativePath of [
     'package.json',
     'README.md',
     'src/extension.js',
+    'src/previewProject.js',
     'src/settingsParser.js',
 ]) {
     copyFile(relativePath);
 }
 
+fs.copyFileSync(path.join(extensionRoot, '..', '..', 'LICENSE'), path.join(extensionDir, 'LICENSE.txt'));
+
 writeFile('[Content_Types].xml', `<?xml version="1.0" encoding="utf-8"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="json" ContentType="application/json" />
   <Default Extension="js" ContentType="application/javascript" />
+  <Default Extension="txt" ContentType="text/plain" />
   <Default Extension="md" ContentType="text/markdown" />
   <Default Extension="xml" ContentType="application/xml" />
 </Types>
@@ -75,6 +79,7 @@ writeFile('extension.vsixmanifest', `<?xml version="1.0" encoding="utf-8"?>
   </Installation>
   <Dependencies />
   <Assets>
+    <Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE.txt" Addressable="true" />
     <Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true" />
     <Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true" />
   </Assets>
